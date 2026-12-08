@@ -12,7 +12,7 @@ permissions: {}
 jobs:
   # shellcheck, shfmt, actionlint, zizmor and the repo's own test script.
   shell:
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/bash-ci.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/bash-ci.yml@fec44540523f39f3432f216d4f409c447d663d36 # v1.42.0
     permissions:
       contents: read
       pull-requests: read
@@ -22,7 +22,7 @@ jobs:
       egress-policy: block
 
   security:
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/security.yml@fec44540523f39f3432f216d4f409c447d663d36 # v1.42.0
     # The shared workflow's jobs request these scopes (SARIF upload, the
     # dependency-review comment, OIDC for its optional jobs), and a caller must
     # grant at least what the nested jobs ask for, even for jobs that are off.
@@ -44,7 +44,7 @@ jobs:
   ci:
     if: always()
     needs: [shell, security]
-    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/ci-gate.yml@5c1a813d8ad21adf845d221c59d17ce9406d5e53 # v1.41.0
+    uses: ChiefGyk3D/git-your-ship-together/.github/workflows/ci-gate.yml@fec44540523f39f3432f216d4f409c447d663d36 # v1.42.0
     permissions: {}
     with:
       needs-json: ${{ toJSON(needs) }}
